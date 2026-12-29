@@ -2,8 +2,7 @@
 
 ## 2.0.0 — 2026-12-29
 
-CSV Label Generator for VectorCraft: a script for File › Scripts (`vectorcraft/csv-label-generator.js`) that does
-what the Inkscape extension does, in the open VectorCraft document.
+First public release: CSV Label Generator as a script for VectorCraft (`csv-label-generator.js`, for File › Scripts).
 
 - Fields are the names in the Layers panel: a text object, or a group or layer around it, named after a CSV heading.
 - CSV files with commas, semicolons, tabs or pipes, in UTF-8, UTF-16 or Windows-1252, with quoted and multi-line cells.
@@ -11,11 +10,13 @@ what the Inkscape extension does, in the open VectorCraft document.
 - Export as one file per label (PDF, PNG, SVG), as one PDF with a page per label, or as one sheet with a grid of labels.
 - An export leaves the document and its undo list as they were. Each export gets a new folder and a `report.json`.
 - The settings of the last run are remembered.
-- `install.py` installs the VectorCraft script by default; `--extensions-dir` still installs the Inkscape extension.
-- Tests that run the script in VectorCraft without a window (`tests/test_vectorcraft.py`).
-
-The Inkscape extension is unchanged.
+- Runs without the dialog when it gets arguments, for `vectorcraft-cli` and agents.
+- `install.py` copies the script into VectorCraft's Scripts folder.
+- Tests that run the script in VectorCraft without a window (`tests/test_csv_label_generator.py`).
 
 ## 1.0.0 — 2026-10-18
 
-Initial implementation: native Inkscape extension dialog, CSV parser, label/layer/selection matching, safe text replacement, explicit preview, validation, separate and combined output, SVG/PNG/PDF rendering, installers, ZIP builder, example artwork, offline wiki, automated tests, and real-renderer verification.
+The first version was an extension for Inkscape: a dialog under Extensions › Text, a CSV parser, matching by label,
+layer and selection, preview, validation, and separate and combined output as SVG, PNG and PDF.
+
+The Inkscape extension is no longer part of this repository. The tag `inkscape-extension-1.0.0` holds its last state.

@@ -5,10 +5,13 @@
 // group or layer with that name is filled too.
 //
 // Install: copy this file into VectorCraft's Scripts folder as "CSV Label Generator.js"
-// (see ../README.md, or run install.py). Then choose File > Scripts > CSV Label Generator.
+// (see README.md, or run install.py). Then choose File > Scripts > CSV Label Generator.
 //
 // The export never changes the open document: every change it makes is taken back.
 // "Show one row in this document" changes the text on purpose, as one undo step.
+//
+// https://github.com/jbstoker/VectorCraftLabels
+// Copyright (c) 2026 JB Stoker. MIT licence: see the LICENSE file.
 
 (function () {
   const TITLE = "CSV Label Generator";

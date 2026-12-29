@@ -1,0 +1,4 @@
+# Text files have LF line ends in the repository and in every working copy,
+# so the script is the same file on every system.
+* text=auto eol=lf
+*.png binary

@@ -15,7 +15,7 @@ import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'vectorcraft' / 'csv-label-generator.js'
+SCRIPT = ROOT / 'csv-label-generator.js'
 # A fixed place: VectorCraft keys a script's data folder on the script's path.
 WORK = Path(__file__).resolve().parent / 'work'
 PREFIX = 'CSV-LABELS '
