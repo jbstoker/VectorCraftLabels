@@ -943,17 +943,73 @@
     ],
   };
 
+  // The box that shows a path is this many characters wide.
+  const PATH_CHARACTERS = 46;
+
+  // A script cannot measure text, and a text that is wider than its box could run into the
+  // button next to it. So a width is estimated, in lowercase letters of the dialog's font.
+  function roughWidth(text) {
+    var width = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      const character = text.charAt(i);
+      if (" .,:;'|!\\/-()[]ijlftrI".indexOf(character) >= 0) {
+        width += 0.65;
+      } else if ("mwMW@%".indexOf(character) >= 0) {
+        width += 1.7;
+      } else if ((character >= "A" && character <= "Z") || (character >= "0" && character <= "9")) {
+        width += 1.35;
+      } else {
+        width += 1;
+      }
+    }
+    return width;
+  }
+
+  // A path that does not fit its box loses its middle: the end, with the file name, says most.
   function shortPath(path, none) {
     if (!path) {
       return none;
     }
-    return path.length > 58 ? path.slice(0, 20) + " ... " + path.slice(-33) : path;
+    // Measured in VectorCraft 0.27: a box of 46 characters holds about 50 lowercase letters.
+    const room = PATH_CHARACTERS;
+    if (roughWidth(path) <= room) {
+      return path;
+    }
+    var head = Math.ceil(path.length / 3);
+    var tail = path.length - head;
+    var text = path;
+    while (head + tail > 8) {
+      if (head * 2 > tail) {
+        head -= 1;
+      } else {
+        tail -= 1;
+      }
+      text = path.slice(0, head) + " ... " + path.slice(path.length - tail);
+      if (roughWidth(text) <= room) {
+        break;
+      }
+    }
+    return text;
   }
 
   function buildDialog(state) {
     const window = new Window("dialog", TITLE);
     window.orientation = "column";
     window.alignChildren = "fill";
+
+    // VectorCraft draws a panel's own title over the panel's first row, so a section has its
+    // heading as a text above a panel without a title.
+    const section = function (title) {
+      const group = window.add("group");
+      group.orientation = "column";
+      group.alignChildren = "fill";
+      group.spacing = 4;
+      group.add("statictext", undefined, title);
+      const panel = group.add("panel");
+      panel.orientation = "column";
+      panel.alignChildren = "left";
+      return panel;
+    };
 
     const labelled = function (parent, text) {
       const group = parent.add("group");
@@ -982,12 +1038,10 @@
     };
 
     // 1. Data
-    const data = window.add("panel", undefined, "1. Data");
-    data.orientation = "column";
-    data.alignChildren = "left";
+    const data = section("1. Data");
     var row = labelled(data, "CSV file");
     const csvPath = row.add("statictext", undefined, "", { name: "csvPath" });
-    csvPath.characters = 46;
+    csvPath.characters = PATH_CHARACTERS;
     const chooseCsv = row.add("button", undefined, "Choose...", { name: "chooseCsv" });
     row = labelled(data, "Delimiter");
     const delimiter = dropdown(row, "delimiter");
@@ -1000,9 +1054,7 @@
     data.add("statictext", undefined, "A text is filled when its name in the Layers panel is a CSV heading.");
 
     // 2. What to do
-    const action = window.add("panel", undefined, "2. What to do");
-    action.orientation = "column";
-    action.alignChildren = "left";
+    const action = section("2. What to do");
     row = action.add("group");
     const actPreview = row.add("radiobutton", undefined, "Show one row in this document:  row", { name: "actPreview" });
     const previewRow = field(row, "previewRow", 6);
@@ -1010,16 +1062,14 @@
     const actExport = action.add("radiobutton", undefined, "Export the labels", { name: "actExport" });
 
     // 3. Export
-    const output = window.add("panel", undefined, "3. Export");
-    output.orientation = "column";
-    output.alignChildren = "left";
+    const output = section("3. Export");
     row = labelled(output, "Output");
     const layout = dropdown(row, "layout");
     row = labelled(output, "Format");
     const format = dropdown(row, "format");
     row = labelled(output, "Folder");
     const outputPath = row.add("statictext", undefined, "", { name: "outputPath" });
-    outputPath.characters = 46;
+    outputPath.characters = PATH_CHARACTERS;
     const chooseFolder = row.add("button", undefined, "Choose...", { name: "chooseFolder" });
     row = labelled(output, "Rows");
     const first = field(row, "first", 6);
