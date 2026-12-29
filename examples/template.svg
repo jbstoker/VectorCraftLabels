@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="90mm" height="55mm" viewBox="0 0 340 208">
+  <defs><linearGradient id="paper"><stop stop-color="#f7f2e8"/><stop offset="1" stop-color="#e3eddf"/></linearGradient></defs>
+  <rect width="340" height="208" fill="url(#paper)"/>
+  <rect x="10" y="10" width="320" height="188" rx="12" fill="none" stroke="#42644c" stroke-width="2"/>
+  <text x="170" y="40" text-anchor="middle" style="font-size:12px;font-family:sans-serif;letter-spacing:3px;fill:#42644c">THE LITTLE SOAP SHOP</text>
+  <text id="name" inkscape:label="Name" x="170" y="80" text-anchor="middle" style="font-size:25px;font-family:sans-serif;fill:#20372a">Product name</text>
+  <g id="description" inkscape:groupmode="layer" inkscape:label="Description">
+    <text id="description-text" x="170" y="112" text-anchor="middle" style="font-size:13px;font-family:sans-serif;fill:#42644c">Description</text>
+  </g>
+  <text id="price" inkscape:label="Price" x="170" y="174" text-anchor="middle" style="font-size:23px;font-family:sans-serif;fill:#20372a">Price</text>
+</svg>
