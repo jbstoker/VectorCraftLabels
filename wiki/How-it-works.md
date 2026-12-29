@@ -12,6 +12,7 @@ learned here.
 | `examples/` | A label and a CSV file to try, also used by the tests |
 | `tests/test_csv_label_generator.py` | Tests that run the script in VectorCraft without a window |
 | `wiki/` | These pages. The Wiki tab on GitHub is a copy of this folder |
+| `publish_wiki.py` | Copies the pages to the Wiki tab |
 | `images/` | The pictures in the README and the wiki |
 
 ## The script in seven steps
@@ -112,7 +113,15 @@ The tests cannot see the dialog or use the file pickers. After a change to the d
 ## The wiki
 
 The pages are kept in the `wiki` folder, so they are versioned with the script. The Wiki tab on GitHub is a
-second repository, `VectorCraftLabels.wiki.git`, that holds a copy of the same files. After changing a page, copy
-the folder into a clone of that repository and push it.
+second repository, `VectorCraftLabels.wiki.git`, that holds a copy of the same pages. After changing a page:
+
+```
+python publish_wiki.py --dry-run
+python publish_wiki.py
+```
+
+The first shows which pages would change, the second copies and pushes them. One thing differs between the two
+places: in the folder a link to another page ends in `.md`, on the Wiki tab it must not. The script takes care of
+that. Pictures are linked with their full address, so they show in both places.
 
 Back to [Home](Home.md)
